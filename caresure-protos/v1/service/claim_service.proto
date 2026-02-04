@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package v1.service;
+
+option java_multiple_files = true;
+option java_package = "com.caresure.proto.v1.service";
+option java_outer_classname = "ClaimServiceProto";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "v1/common/enums.proto";
+import "v1/common/models.proto";
+
+service ClaimService {
+  rpc SubmitClaim(SubmitClaimRequest) returns (SubmitClaimResponse);
+  rpc GetClaim(GetClaimRequest) returns (GetClaimResponse);
+  rpc ListClaims(ListClaimsRequest) returns (ListClaimsResponse);
+  rpc CheckEligibility(CheckEligibilityRequest) returns (CheckEligibilityResponse);
+  rpc AppealClaim(AppealClaimRequest) returns (AppealClaimResponse);
+}
+
+message SubmitClaimRequest {
+  string policy_id = 1;
+  string member_id = 2;
+  string provider_id = 3;
+  google.protobuf.Timestamp service_date = 4;
+  repeated ClaimLineRequest line_items = 5;
+}
+
+message ClaimLineRequest {
+  string procedure_code = 1;
+  string diagnosis_code = 2;
+  string description = 3;
+  int32 quantity = 4;
+  v1.common.MoneyAmount billed_amount = 5;
+}
+
+message SubmitClaimResponse {
+  v1.common.Claim claim = 1;
+}
+
+message GetClaimRequest {
+  string claim_id = 1;
+}
+
+message GetClaimResponse {
+  v1.common.Claim claim = 1;
+}
+
+message ListClaimsRequest {
+  string policy_id = 1;
+  string member_id = 2;
+  v1.common.ClaimStatus status = 3;
+  int32 page = 4;
+  int32 page_size = 5;
+}
+
+message ListClaimsResponse {
+  repeated v1.common.Claim claims = 1;
+  v1.common.Pagination pagination = 2;
+}
+
+message CheckEligibilityRequest {
+  string policy_id = 1;
+  string member_id = 2;
+  string procedure_code = 3;
+  google.protobuf.Timestamp service_date = 4;
+}
+
+message CheckEligibilityResponse {
+  bool is_eligible = 1;
+  v1.common.MoneyAmount estimated_coverage = 2;
+  v1.common.MoneyAmount patient_responsibility = 3;
+  string message = 4;
+  v1.common.DenialReason denial_reason = 5;
+}
+
+message AppealClaimRequest {
+  string claim_id = 1;
+  string reason = 2;
+  repeated string supporting_document_ids = 3;
+}
+
+message AppealClaimResponse {
+  v1.common.Claim claim = 1;
+}

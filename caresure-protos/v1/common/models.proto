@@ -1,0 +1,113 @@
+syntax = "proto3";
+
+package v1.common;
+
+option java_multiple_files = true;
+option java_package = "com.caresure.proto.v1.common";
+option java_outer_classname = "ModelsProto";
+
+import "google/protobuf/timestamp.proto";
+import "v1/common/enums.proto";
+
+message Member {
+  string member_id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string email = 4;
+  string phone = 5;
+  google.protobuf.Timestamp date_of_birth = 6;
+  Gender gender = 7;
+  RelationshipType relationship = 8;
+  Address address = 9;
+}
+
+message Address {
+  string line1 = 1;
+  string line2 = 2;
+  string city = 3;
+  string state = 4;
+  string postal_code = 5;
+  string country = 6;
+}
+
+message Policy {
+  string policy_id = 1;
+  string policy_number = 2;
+  PlanType plan_type = 3;
+  PolicyStatus status = 4;
+  Member primary_holder = 5;
+  repeated Member dependents = 6;
+  google.protobuf.Timestamp effective_date = 7;
+  google.protobuf.Timestamp expiry_date = 8;
+  MoneyAmount premium = 9;
+  CoverageLimits coverage_limits = 10;
+  google.protobuf.Timestamp created_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+}
+
+message CoverageLimits {
+  MoneyAmount annual_max = 1;
+  MoneyAmount lifetime_max = 2;
+  MoneyAmount deductible = 3;
+  int32 copay_percentage = 4;
+  MoneyAmount hospitalization_limit = 5;
+  MoneyAmount outpatient_limit = 6;
+  MoneyAmount pharmacy_limit = 7;
+  MoneyAmount dental_limit = 8;
+  MoneyAmount vision_limit = 9;
+}
+
+message MoneyAmount {
+  int64 amount_cents = 1;
+  string currency = 2;
+}
+
+message Provider {
+  string provider_id = 1;
+  string name = 2;
+  string npi_number = 3;
+  string tax_id = 4;
+  ProviderType type = 5;
+  bool is_in_network = 6;
+  Address address = 7;
+  string phone = 8;
+  string email = 9;
+}
+
+message Claim {
+  string claim_id = 1;
+  string claim_number = 2;
+  string policy_id = 3;
+  string member_id = 4;
+  string provider_id = 5;
+  ClaimStatus status = 6;
+  google.protobuf.Timestamp service_date = 7;
+  google.protobuf.Timestamp submission_date = 8;
+  repeated ClaimLine line_items = 9;
+  MoneyAmount total_billed = 10;
+  MoneyAmount total_approved = 11;
+  MoneyAmount patient_responsibility = 12;
+  DenialReason denial_reason = 13;
+  string denial_notes = 14;
+  google.protobuf.Timestamp processed_at = 15;
+  google.protobuf.Timestamp created_at = 16;
+  google.protobuf.Timestamp updated_at = 17;
+}
+
+message ClaimLine {
+  string line_id = 1;
+  string procedure_code = 2;
+  string diagnosis_code = 3;
+  string description = 4;
+  int32 quantity = 5;
+  MoneyAmount billed_amount = 6;
+  MoneyAmount approved_amount = 7;
+  string adjudication_notes = 8;
+}
+
+message Pagination {
+  int32 page = 1;
+  int32 page_size = 2;
+  int64 total_count = 3;
+  int32 total_pages = 4;
+}

@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package v1.service;
+
+option java_multiple_files = true;
+option java_package = "com.caresure.proto.v1.service";
+option java_outer_classname = "PolicyServiceProto";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "v1/common/enums.proto";
+import "v1/common/models.proto";
+
+service PolicyService {
+  rpc CreatePolicy(CreatePolicyRequest) returns (CreatePolicyResponse);
+  rpc GetPolicy(GetPolicyRequest) returns (GetPolicyResponse);
+  rpc ListPolicies(ListPoliciesRequest) returns (ListPoliciesResponse);
+  rpc UpdatePolicy(UpdatePolicyRequest) returns (UpdatePolicyResponse);
+  rpc CancelPolicy(CancelPolicyRequest) returns (google.protobuf.Empty);
+  rpc AddDependent(AddDependentRequest) returns (AddDependentResponse);
+  rpc RemoveDependent(RemoveDependentRequest) returns (google.protobuf.Empty);
+  rpc GetCoverageSummary(GetCoverageSummaryRequest) returns (GetCoverageSummaryResponse);
+}
+
+message CreatePolicyRequest {
+  v1.common.PlanType plan_type = 1;
+  v1.common.Member primary_holder = 2;
+  repeated v1.common.Member dependents = 3;
+  google.protobuf.Timestamp effective_date = 4;
+}
+
+message CreatePolicyResponse {
+  v1.common.Policy policy = 1;
+}
+
+message GetPolicyRequest {
+  string policy_id = 1;
+}
+
+message GetPolicyResponse {
+  v1.common.Policy policy = 1;
+}
+
+message ListPoliciesRequest {
+  string member_id = 1;
+  v1.common.PolicyStatus status = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message ListPoliciesResponse {
+  repeated v1.common.Policy policies = 1;
+  v1.common.Pagination pagination = 2;
+}
+
+message UpdatePolicyRequest {
+  string policy_id = 1;
+  v1.common.PlanType plan_type = 2;
+}
+
+message UpdatePolicyResponse {
+  v1.common.Policy policy = 1;
+}
+
+message CancelPolicyRequest {
+  string policy_id = 1;
+  string reason = 2;
+}
+
+message AddDependentRequest {
+  string policy_id = 1;
+  v1.common.Member dependent = 2;
+}
+
+message AddDependentResponse {
+  v1.common.Policy policy = 1;
+}
+
+message RemoveDependentRequest {
+  string policy_id = 1;
+  string member_id = 2;
+}
+
+message GetCoverageSummaryRequest {
+  string policy_id = 1;
+}
+
+message GetCoverageSummaryResponse {
+  string policy_id = 1;
+  v1.common.PlanType plan_type = 2;
+  v1.common.CoverageLimits limits = 3;
+  v1.common.MoneyAmount used_amount = 4;
+  v1.common.MoneyAmount remaining_amount = 5;
+}

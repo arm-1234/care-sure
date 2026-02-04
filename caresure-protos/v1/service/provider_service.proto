@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package v1.service;
+
+option java_multiple_files = true;
+option java_package = "com.caresure.proto.v1.service";
+option java_outer_classname = "ProviderServiceProto";
+
+import "google/protobuf/empty.proto";
+import "v1/common/enums.proto";
+import "v1/common/models.proto";
+
+service ProviderService {
+  rpc RegisterProvider(RegisterProviderRequest) returns (RegisterProviderResponse);
+  rpc GetProvider(GetProviderRequest) returns (GetProviderResponse);
+  rpc ListProviders(ListProvidersRequest) returns (ListProvidersResponse);
+  rpc UpdateProvider(UpdateProviderRequest) returns (UpdateProviderResponse);
+  rpc DeactivateProvider(DeactivateProviderRequest) returns (google.protobuf.Empty);
+}
+
+message RegisterProviderRequest {
+  string name = 1;
+  string npi_number = 2;
+  string tax_id = 3;
+  v1.common.ProviderType type = 4;
+  bool is_in_network = 5;
+  v1.common.Address address = 6;
+  string phone = 7;
+  string email = 8;
+}
+
+message RegisterProviderResponse {
+  v1.common.Provider provider = 1;
+}
+
+message GetProviderRequest {
+  string provider_id = 1;
+}
+
+message GetProviderResponse {
+  v1.common.Provider provider = 1;
+}
+
+message ListProvidersRequest {
+  v1.common.ProviderType type = 1;
+  bool in_network_only = 2;
+  string city = 3;
+  string state = 4;
+  int32 page = 5;
+  int32 page_size = 6;
+}
+
+message ListProvidersResponse {
+  repeated v1.common.Provider providers = 1;
+  v1.common.Pagination pagination = 2;
+}
+
+message UpdateProviderRequest {
+  string provider_id = 1;
+  string name = 2;
+  v1.common.Address address = 3;
+  string phone = 4;
+  string email = 5;
+  bool is_in_network = 6;
+}
+
+message UpdateProviderResponse {
+  v1.common.Provider provider = 1;
+}
+
+message DeactivateProviderRequest {
+  string provider_id = 1;
+  string reason = 2;
+}
